@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Run summary",
+  "description": "Key-value store holding the run summary",
+  "collections": {
+    "runSummary": {
+      "title": "Run summary",
+      "description": "Per-source fetched/emitted counts",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

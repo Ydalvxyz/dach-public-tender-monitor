@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "DACH & EU public tenders",
+  "description": "Normalized public tender records from TED (EU) and service.bund.de, plus a run summary.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Results",
+      "description": "Dataset items extracted in this run",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-source fetched/emitted counts for this run",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

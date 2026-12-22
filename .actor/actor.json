@@ -5,11 +5,14 @@
   "description": "Monitors public procurement opportunities across Germany, Austria, Switzerland, and the EU from TED (Tenders Electronic Daily API v3) and Bund.de (service.bund.de), returning normalized, filterable B2B tender records with CPV codes, deadlines, and SHA-256 diff hashes.",
   "version": "1.0",
   "meta": {
-    "templateId": "ts-empty"
+    "templateId": "ts-empty",
+    "generatedBy": "Grok Bot"
   },
   "input": "./input_schema.json",
   "storages": {
-    "dataset": "./dataset_schema.json"
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }
