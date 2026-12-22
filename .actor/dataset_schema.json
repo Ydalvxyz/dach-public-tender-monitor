@@ -1,0 +1,152 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "tenderId": {
+        "type": "string",
+        "description": "Deterministic tender identifier"
+      },
+      "contentHash": {
+        "type": "string",
+        "description": "SHA-256 hash of normalized tender fields for diff tracking"
+      },
+      "source": {
+        "type": "string",
+        "description": "Procurement source (ted-eu or bund-de)"
+      },
+      "externalRef": {
+        "type": "string",
+        "description": "TED publication number or Bund.de tenderUid"
+      },
+      "title": {
+        "type": "string",
+        "description": "Tender headline or procurement title"
+      },
+      "contractingAuthority": {
+        "type": "string",
+        "description": "Public buyer / contracting authority"
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO-2 country code (e.g. DE, AT, CH)"
+      },
+      "regionOrCity": {
+        "type": "string",
+        "description": "City, postcode, or region if provided"
+      },
+      "cpvCodes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Unique CPV classification codes"
+      },
+      "noticeType": {
+        "type": "string",
+        "description": "Notice or procedure type (e.g. cn-standard, VOB, UVgO)"
+      },
+      "serviceCategory": {
+        "type": "string",
+        "description": "Service or work category if provided"
+      },
+      "publishedAt": {
+        "type": "string",
+        "description": "ISO-8601 publication date"
+      },
+      "deadlineAt": {
+        "type": "string",
+        "description": "ISO-8601 submission deadline if provided"
+      },
+      "estimatedValue": {
+        "type": "number",
+        "description": "Estimated contract value if disclosed"
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO currency code if estimatedValue is present"
+      },
+      "url": {
+        "type": "string",
+        "description": "Direct official tender URL"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "ISO-8601 extraction timestamp"
+      }
+    },
+    "required": [
+      "tenderId",
+      "contentHash",
+      "source",
+      "title",
+      "country",
+      "url",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "DACH & EU Public Tenders",
+      "transformation": {
+        "fields": [
+          "publishedAt",
+          "deadlineAt",
+          "country",
+          "source",
+          "title",
+          "contractingAuthority",
+          "cpvCodes",
+          "estimatedValue",
+          "currency",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "deadlineAt": {
+            "label": "Deadline",
+            "format": "date"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "title": {
+            "label": "Tender Title",
+            "format": "text"
+          },
+          "contractingAuthority": {
+            "label": "Buyer",
+            "format": "text"
+          },
+          "cpvCodes": {
+            "label": "CPV Codes",
+            "format": "array"
+          },
+          "estimatedValue": {
+            "label": "Est. Value",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "url": {
+            "label": "Official URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

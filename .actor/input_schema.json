@@ -1,0 +1,91 @@
+{
+  "title": "DACH & EU Public Tender Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Procurement Sources",
+      "type": "array",
+      "description": "Public tender portals to query.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ted-eu",
+          "bund-de"
+        ],
+        "enumTitles": [
+          "TED — EU Tenders Electronic Daily (API v3)",
+          "Bund.de — German Federal & Public Procurement Portal"
+        ]
+      },
+      "default": [
+        "ted-eu",
+        "bund-de"
+      ]
+    },
+    "countries": {
+      "title": "Countries (ISO-2)",
+      "type": "array",
+      "description": "ISO-2 country codes for TED filtering (default DACH: DE, AT, CH). Bund.de always covers DE.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "DE",
+        "AT",
+        "CH"
+      ]
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Optional case-insensitive keywords to match against tender title, authority, service type, or location.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "cpvPrefixes": {
+      "title": "CPV Code Prefixes",
+      "type": "array",
+      "description": "Optional CPV prefixes (e.g. '72' for IT services, '45' for construction, '79' for business services).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "onlyOpenTenders": {
+      "title": "Only Open Calls for Tenders",
+      "type": "boolean",
+      "description": "When true, restricts TED to active contract notices (cn-standard/cn-social/cn-desg) and Bund.de to open tenders.",
+      "default": true
+    },
+    "sinceDate": {
+      "title": "Published Since (ISO Date)",
+      "type": "string",
+      "description": "Optional ISO date filter (YYYY-MM-DD). Defaults to last 30 days on TED.",
+      "editor": "textfield",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+    },
+    "maxItems": {
+      "title": "Max Tenders Total",
+      "type": "integer",
+      "description": "Maximum total tender records to extract across enabled sources.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "maxItemsPerSource": {
+      "title": "Max Tenders Per Source",
+      "type": "integer",
+      "description": "Maximum records per source so both TED and Bund.de are balanced.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 25
+    }
+  }
+}

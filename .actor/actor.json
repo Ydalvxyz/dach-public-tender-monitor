@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "dach-public-tender-monitor",
+  "title": "DACH & EU Public Tender Monitor (TED API v3 + Bund.de)",
+  "description": "Monitors public procurement opportunities across Germany, Austria, Switzerland, and the EU from TED (Tenders Electronic Daily API v3) and Bund.de (service.bund.de), returning normalized, filterable B2B tender records with CPV codes, deadlines, and SHA-256 diff hashes.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-empty"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

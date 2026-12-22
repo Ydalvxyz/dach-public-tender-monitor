@@ -1,0 +1,25 @@
+{
+  "name": "dach-public-tender-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify Pay-Per-Event Actor monitoring DACH & EU public procurement tenders from TED (EU Official Journal API v3) and Bund.de (German Federal Tender Portal).",
+  "author": "OrbitGuard Labs <dev@orbitguard-labs.example>",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node dist/src/main.js",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start:dev": "tsc && node dist/src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
