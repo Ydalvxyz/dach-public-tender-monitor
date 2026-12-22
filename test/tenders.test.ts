@@ -93,3 +93,54 @@ test("Country conversion, CPV prefix, and keyword filters work accurately", () =
   assert.equal(matchesTenderFilters(sample, { cpvPrefixes: ["45"] }), false);
   assert.equal(matchesTenderFilters(sample, { sinceDate: "2026-12-21" }), false);
 });
+
+test("dataset_schema.json accepts live TenderRecord payloads with nullable optional fields", async () => {
+  const { readFileSync } = await import("node:fs");
+  const schemaUrl = new URL("../../.actor/dataset_schema.json", import.meta.url);
+  const schema = JSON.parse(readFileSync(schemaUrl, "utf8")) as {
+    fields: {
+      required?: string[];
+      properties: Record<string, { type: string | string[]; items?: { type: string } }>;
+    };
+  };
+
+  const samples = [
+    ...parseTedNotices([
+      {
+        "publication-number": "999999-2026",
+        "publication-date": "2026-12-22+01:00",
+        "notice-title": { eng: "Minimal TED notice with null optional fields" },
+        "buyer-country": ["DEU"],
+      },
+    ]),
+    ...parseBundHtml(`
+      <div class="results-list__item">
+        <h3 class="results-list__title"><a href="/detail?id=1">Minimal Bund notice</a></h3>
+      </div>
+    `),
+  ];
+
+  assert.equal(samples.length, 2);
+
+  for (const record of samples) {
+    const obj = record as unknown as Record<string, unknown>;
+    for (const req of schema.fields.required ?? []) {
+      assert.ok(req in obj && obj[req] !== undefined && obj[req] !== null, `Missing required field "${req}"`);
+    }
+    for (const [key, value] of Object.entries(obj)) {
+      const prop = schema.fields.properties[key];
+      assert.ok(prop, `Unexpected property "${key}" not defined in dataset_schema.json`);
+      const allowed = Array.isArray(prop.type) ? prop.type : [prop.type];
+      const actual = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+      assert.ok(
+        allowed.includes(actual),
+        `Field "${key}" has runtime type "${actual}", but dataset_schema.json only allows ${JSON.stringify(allowed)}`
+      );
+      if (actual === "array" && prop.items?.type) {
+        for (const item of value as unknown[]) {
+          assert.equal(typeof item, prop.items.type, `Array item in "${key}" must be ${prop.items.type}`);
+        }
+      }
+    }
+  }
+});

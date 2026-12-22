@@ -1,7 +1,9 @@
 {
   "actorSpecification": 1,
   "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
+    "additionalProperties": true,
     "properties": {
       "tenderId": {
         "type": "string",
@@ -16,7 +18,10 @@
         "description": "Procurement source (ted-eu or bund-de)"
       },
       "externalRef": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "TED publication number or Bund.de tenderUid"
       },
       "title": {
@@ -24,7 +29,10 @@
         "description": "Tender headline or procurement title"
       },
       "contractingAuthority": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "Public buyer / contracting authority"
       },
       "country": {
@@ -32,7 +40,10 @@
         "description": "ISO-2 country code (e.g. DE, AT, CH)"
       },
       "regionOrCity": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "City, postcode, or region if provided"
       },
       "cpvCodes": {
@@ -43,27 +54,45 @@
         "description": "Unique CPV classification codes"
       },
       "noticeType": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "Notice or procedure type (e.g. cn-standard, VOB, UVgO)"
       },
       "serviceCategory": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "Service or work category if provided"
       },
       "publishedAt": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "ISO-8601 publication date"
       },
       "deadlineAt": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "ISO-8601 submission deadline if provided"
       },
       "estimatedValue": {
-        "type": "number",
+        "type": [
+          "number",
+          "null"
+        ],
         "description": "Estimated contract value if disclosed"
       },
       "currency": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "ISO currency code if estimatedValue is present"
       },
       "url": {
